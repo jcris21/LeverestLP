@@ -495,6 +495,67 @@ window.AILA_CURRICULUM = {
        "d": "08:00"
       }
      ]
+    },
+    {
+     "n": "12",
+     "id": "m12",
+     "title": "Claude AI en Microsoft 365: Claude en Excel, PowerPoint, Outlook, Word",
+     "short": "Claude AI en Microsoft 365",
+     "icon": "layout-grid",
+     "result": "Integra Claude AI en Excel, PowerPoint, Outlook y Word para limpiar datos, analizar información y crear presentaciones profesionales.",
+     "declared": "1 h 27 min",
+     "lessons": [
+      {
+       "t": "Introducción a la sección",
+       "d": "01:00"
+      },
+      {
+       "t": "Configuración de Claude AI en Microsoft 365 (Excel, PowerPoint, Outlook, Word)",
+       "d": "12:00"
+      },
+      {
+       "t": "Recorrido por el panel de Claude AI para Microsoft 365",
+       "d": "08:00"
+      },
+      {
+       "t": "Claude AI en Excel y Microsoft 365",
+       "d": "13:00"
+      },
+      {
+       "t": "Limpieza de datos con Claude AI en Excel y Microsoft 365",
+       "d": "07:00"
+      },
+      {
+       "t": "Análisis masivo de datos con Claude AI en Excel y Microsoft 365",
+       "d": "08:00"
+      },
+      {
+       "t": "Claude AI en PowerPoint y Microsoft 365",
+       "d": "07:00"
+      },
+      {
+       "t": "Presentaciones Profesionales con Claude AI en PowerPoint y Microsoft 365",
+       "d": "10:00"
+      },
+      {
+       "t": "Claude AI en Word y Microsoft 365",
+       "d": "04:00"
+      },
+      {
+       "t": "Artículo: Skills en Claude AI para Microsoft 365",
+       "d": "01:00",
+       "type": "article"
+      },
+      {
+       "t": "Claude AI en Outlook y Microsoft 365",
+       "d": "11:00"
+      },
+      {
+       "t": "Artículo: Seguridad y Privacidad con Claude AI y Microsoft 365",
+       "d": "06:00",
+       "type": "article"
+      }
+     ]
     }
    ]
   }
