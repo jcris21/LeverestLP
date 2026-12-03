@@ -441,7 +441,9 @@ window.AILA_CURRICULUM = {
       },
       {
        "t": "Qué son los Plugins en Claude AI y Claude Cowork",
-       "d": "05:37"
+       "d": "05:37",
+       "preview": true,
+       "video": "https://player.vimeo.com/video/1252199941?autoplay=1"
       },
       {
        "t": "Tu primer plugin con Claude AI y Claude Cowork",
@@ -515,7 +517,9 @@ window.AILA_CURRICULUM = {
       },
       {
        "t": "Recorrido por el panel de Claude AI para Microsoft 365",
-       "d": "08:00"
+       "d": "08:00",
+       "preview": true,
+       "video": "https://player.vimeo.com/video/1252189338?autoplay=1"
       },
       {
        "t": "Claude AI en Excel y Microsoft 365",
