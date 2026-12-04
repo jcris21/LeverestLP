@@ -560,6 +560,67 @@ window.AILA_CURRICULUM = {
        "type": "article"
       }
      ]
+    },
+    {
+     "n": "13",
+     "id": "m13",
+     "title": "Claude AI en Google Chrome: Automatiza tu navegador con Claude",
+     "short": "Claude AI en Google Chrome",
+     "icon": "globe",
+     "result": "Instala Claude in Chrome para procesar páginas web, rellenar formularios, automatizar flujos repetitivos y programar tareas, con buenas prácticas de seguridad frente a prompt injection.",
+     "declared": "1 h 17 min",
+     "lessons": [
+      {
+       "t": "Introducción a la sección",
+       "d": "01:00"
+      },
+      {
+       "t": "Qué es Claude in Chrome y consideraciones de seguridad",
+       "d": "05:00"
+      },
+      {
+       "t": "Instalación y configuración de Claude in Chrome",
+       "d": "04:00"
+      },
+      {
+       "t": "Procesamiento de páginas web con Claude in Chrome",
+       "d": "10:00"
+      },
+      {
+       "t": "Permisos y sitios aprobados en Claude in Chrome",
+       "d": "12:00",
+       "preview": true
+      },
+      {
+       "t": "Investigación multi-pestaña con Claude in Chrome",
+       "d": "05:00"
+      },
+      {
+       "t": "Rellenar formularios automáticamente con Claude in Chrome",
+       "d": "09:00"
+      },
+      {
+       "t": "Automatización de flujos repetitivos con Claude in Chrome",
+       "d": "08:00"
+      },
+      {
+       "t": "Graba flujos de trabajo repetitivos con Claude in Chrome",
+       "d": "07:00"
+      },
+      {
+       "t": "Tareas programadas con Claude in Chrome",
+       "d": "06:00"
+      },
+      {
+       "t": "Artículo: Lo que nunca debes hacer con Claude in Chrome",
+       "d": "05:00",
+       "type": "article"
+      },
+      {
+       "t": "Ejemplo Real de Prompt Injection con Claude in Chrome",
+       "d": "08:00"
+      }
+     ]
     }
    ]
   }
