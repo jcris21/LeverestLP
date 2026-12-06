@@ -10,13 +10,62 @@
   df-messenger {
     z-index: 999;
     position: fixed;
-    --df-messenger-font-color: #000;
-    --df-messenger-font-family: Google Sans;
-    --df-messenger-chat-background: #f3f6fc;
-    --df-messenger-message-user-background: #d3e3fd;
-    --df-messenger-message-bot-background: #fff;
-    bottom: 16px;
+    --df-messenger-font-color: #1A1E24;
+    --df-messenger-font-family: Poppins, sans-serif;
+    --df-messenger-chat-background: #F2F4F6;
+    --df-messenger-message-user-background: #5B8CFF;
+    --df-messenger-message-user-font-color: #fff;
+    --df-messenger-message-bot-background: #ffffff;
+    --df-messenger-message-bot-font-color: #1A1E24;
+    --df-messenger-titlebar-background: #0B0D0F;
+    --df-messenger-titlebar-font-color: #F7F9FA;
+    --df-messenger-chat-bubble-background: #B8FF3D;
+    --df-messenger-chat-bubble-icon-color: #0B0D0F;
+    --df-messenger-send-icon: #5B8CFF;
+    --df-messenger-input-box-color: #ffffff;
+    --df-messenger-input-font-color: #1A1E24;
+    --df-messenger-minimized-chat-close-icon-color: #B8FF3D;
+    bottom: 86px;
     right: 16px;
+  }
+  @media (max-width: 640px) {
+    df-messenger { bottom: 110px; }
+  }
+  .cn-agent-online {
+    position: fixed;
+    bottom: 146px;
+    right: 18px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(10,14,46,0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #fff;
+    font-family: Poppins, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+  .cn-agent-online::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3DDC84;
+    box-shadow: 0 0 0 0 rgba(61,220,132,0.6);
+    animation: cnPulse 1.8s ease-out infinite;
+  }
+  @media (max-width: 640px) {
+    .cn-agent-online { bottom: 170px; }
+  }
+  @keyframes cnPulse {
+    0% { box-shadow: 0 0 0 0 rgba(61,220,132,0.6); }
+    70% { box-shadow: 0 0 0 8px rgba(61,220,132,0); }
+    100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); }
   }
 </style>
 <script src="./support.js"></script>
@@ -131,6 +180,7 @@
 <df-messenger project-id="cyber-analyzer-481520" agent-id="8c71a623-7dd3-4905-8507-7f16652cd2a0" language-code="es" max-query-length="-1">
   <df-messenger-chat-bubble chat-title="Leverest Agent Pro"></df-messenger-chat-bubble>
 </df-messenger>
+<div class="cn-agent-online">Agente en línea</div>
 
 <div style="font-family:var(--font-sans);background:var(--bg-2)">
 
