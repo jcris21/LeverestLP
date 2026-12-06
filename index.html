@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="YSHcBeo_Zlxt5zQEd135dXpf6oM2j2t6AZqdIDPczqE">
+<link rel="stylesheet" href="https://www.gstatic.com/dialogflow-console/fast/df-messenger/prod/v1/themes/df-messenger-default.css">
+<script src="https://www.gstatic.com/dialogflow-console/fast/df-messenger/prod/v1/df-messenger.js"></script>
+<style>
+  df-messenger {
+    z-index: 999;
+    position: fixed;
+    --df-messenger-font-color: #000;
+    --df-messenger-font-family: Google Sans;
+    --df-messenger-chat-background: #f3f6fc;
+    --df-messenger-message-user-background: #d3e3fd;
+    --df-messenger-message-bot-background: #fff;
+    bottom: 16px;
+    right: 16px;
+  }
+</style>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -112,6 +127,10 @@
   .hlane::-webkit-scrollbar-thumb{background:var(--border-1);border-radius:4px}
 </style>
 </helmet>
+
+<df-messenger project-id="cyber-analyzer-481520" agent-id="8c71a623-7dd3-4905-8507-7f16652cd2a0" language-code="es" max-query-length="-1">
+  <df-messenger-chat-bubble chat-title="Leverest Agent Pro"></df-messenger-chat-bubble>
+</df-messenger>
 
 <div style="font-family:var(--font-sans);background:var(--bg-2)">
 
