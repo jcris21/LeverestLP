@@ -1928,6 +1928,7 @@
     }
 
     function run(grid) {
+      window.__gridRef = grid;
       __bdlog('run-start, about to fetch');
       fetch(FEED)
         .then(function (res) { __bdlog('fetch resolved status=' + res.status); if (!res.ok) throw new Error('bad status'); return res.text(); })
@@ -1958,6 +1959,14 @@
 
           apply(grid, html);
           guard(grid, html);
+
+          var n = 0;
+          var idInterval = setInterval(function () {
+            n++;
+            var current = document.getElementById('blog-posts-grid');
+            __bdlog('identity t=' + n + ' sameNode=' + (current === grid) + ' connected=' + document.body.contains(grid) + ' currentConnected=' + (current ? document.body.contains(current) : 'null') + ' html=' + (current ? current.innerHTML.slice(0, 30).replace(/\s+/g, ' ') : 'null'));
+            if (n >= 12) clearInterval(idInterval);
+          }, 1000);
         })
         .catch(function (e) { __bdlog('CAUGHT ERROR: ' + (e && e.message)); renderError(grid); });
     }
