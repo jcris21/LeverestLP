@@ -1876,10 +1876,7 @@
 
 </x-dc>
 <script>
-  window.__blogDebug = { steps: [] };
-  function __bdlog(x) { window.__blogDebug.steps.push(x); }
   (function () {
-    __bdlog('iife-start');
     var FEED = 'https://blog.aileverest.online/es/index.xml';
     var MAX_POSTS = 3;
     var RETRY_MS = 250;
@@ -1902,15 +1899,11 @@
       grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;color:#6B675F;font-family:var(--font-sans);font-size:14px">No se pudieron cargar los artículos ahora mismo. <a href="https://blog.aileverest.online/es/" style="color:#1A1A1A;text-decoration:underline">Visita el blog directamente →</a></div>';
     }
 
-    // The surrounding reactive framework (x-dc) doesn't just mutate the
-    // grid's content -- confirmed via logging that within ~1s of our
-    // update, #blog-posts-grid is a BRAND NEW DOM node (not the one we
-    // wrote to), reverted back to the static placeholder. Holding a
-    // reference to "the grid" and watching it is useless once it's been
-    // swapped out from under us. Instead, watch a stable ancestor that
-    // never gets replaced, and on every mutation re-fetch
-    // #blog-posts-grid fresh by id and make sure whatever currently has
-    // that id carries our content.
+    // The surrounding reactive framework (x-dc) swaps #blog-posts-grid for a
+    // brand new node shortly after we populate it, reverting it back to the
+    // static placeholder. Re-querying by id on every DOM mutation (observed
+    // on a stable ancestor, since the grid node itself gets replaced) and
+    // reapplying our content survives that indefinitely.
     var applying = false;
 
     function apply(grid, html) {
@@ -1926,20 +1919,17 @@
         var grid = document.getElementById('blog-posts-grid');
         if (!grid) return;
         var ok = grid.getAttribute('data-live-feed') === '1' && grid.innerHTML.indexOf('Cargando') === -1;
-        if (!ok) { __bdlog('observer: grid replaced/reverted, reapplying'); apply(grid, html); }
+        if (!ok) apply(grid, html);
       });
       observer.observe(anchorEl, { childList: true, subtree: true, attributes: true });
     }
 
     function run(grid) {
-      __bdlog('run-start, about to fetch');
       fetch(FEED)
-        .then(function (res) { __bdlog('fetch resolved status=' + res.status); if (!res.ok) throw new Error('bad status'); return res.text(); })
+        .then(function (res) { if (!res.ok) throw new Error('bad status'); return res.text(); })
         .then(function (xmlText) {
-          __bdlog('got text len=' + xmlText.length);
           var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
           var items = Array.prototype.slice.call(doc.querySelectorAll('item')).slice(0, MAX_POSTS);
-          __bdlog('items=' + items.length);
           if (!items.length) { renderError(grid); return; }
 
           var html = items.map(function (item) {
@@ -1963,14 +1953,13 @@
           apply(grid, html);
           guard(document.body, html);
         })
-        .catch(function (e) { __bdlog('CAUGHT ERROR: ' + (e && e.message)); renderError(grid); });
+        .catch(function () { renderError(grid); });
     }
 
     function waitForGrid(attempt) {
       var grid = document.getElementById('blog-posts-grid');
-      __bdlog('waitForGrid attempt=' + attempt + ' found=' + !!grid);
-      if (grid) { __bdlog('calling run'); run(grid); return; }
-      if (attempt >= MAX_RETRIES) { __bdlog('gave up'); return; }
+      if (grid) { run(grid); return; }
+      if (attempt >= MAX_RETRIES) return;
       setTimeout(function () { waitForGrid(attempt + 1); }, RETRY_MS);
     }
 
