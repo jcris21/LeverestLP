@@ -1876,7 +1876,10 @@
 
 </x-dc>
 <script>
+  window.__blogDebug = { steps: [] };
+  function __bdlog(x) { window.__blogDebug.steps.push(x); }
   (function () {
+    __bdlog('iife-start');
     var FEED = 'https://blog.aileverest.online/es/index.xml';
     var MAX_POSTS = 3;
     var RETRY_MS = 250;
@@ -1900,11 +1903,14 @@
     }
 
     function run(grid) {
+      __bdlog('run-start, about to fetch');
       fetch(FEED)
-        .then(function (res) { if (!res.ok) throw new Error('bad status'); return res.text(); })
+        .then(function (res) { __bdlog('fetch resolved status=' + res.status); if (!res.ok) throw new Error('bad status'); return res.text(); })
         .then(function (xmlText) {
+          __bdlog('got text len=' + xmlText.length);
           var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
           var items = Array.prototype.slice.call(doc.querySelectorAll('item')).slice(0, MAX_POSTS);
+          __bdlog('items=' + items.length);
           if (!items.length) { renderError(grid); return; }
 
           grid.innerHTML = items.map(function (item) {
@@ -1925,13 +1931,14 @@
               '</a>';
           }).join('');
         })
-        .catch(function () { renderError(grid); });
+        .catch(function (e) { __bdlog('CAUGHT ERROR: ' + (e && e.message)); renderError(grid); });
     }
 
     function waitForGrid(attempt) {
       var grid = document.getElementById('blog-posts-grid');
-      if (grid) { run(grid); return; }
-      if (attempt >= MAX_RETRIES) return;
+      __bdlog('waitForGrid attempt=' + attempt + ' found=' + !!grid);
+      if (grid) { __bdlog('calling run'); run(grid); return; }
+      if (attempt >= MAX_RETRIES) { __bdlog('gave up'); return; }
       setTimeout(function () { waitForGrid(attempt + 1); }, RETRY_MS);
     }
 
