@@ -1902,6 +1902,24 @@
       grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;color:#6B675F;font-family:var(--font-sans);font-size:14px">No se pudieron cargar los artículos ahora mismo. <a href="https://blog.aileverest.online/es/" style="color:#1A1A1A;text-decoration:underline">Visita el blog directamente →</a></div>';
     }
 
+    // The surrounding reactive framework (x-dc) tracks the elements that were
+    // present in the original static HTML and periodically reconciles them
+    // back to their template state, silently undoing a plain innerHTML
+    // mutation shortly after it happens. Re-applying our rendered content a
+    // few times over several seconds survives that reconciliation window
+    // without needing to know exactly when/why it fires.
+    function apply(grid, html) {
+      grid.setAttribute('data-live-feed', '1');
+      grid.innerHTML = html;
+    }
+
+    function selfHeal(grid, html, attempt) {
+      var stillOk = grid.getAttribute('data-live-feed') === '1' && grid.innerHTML.indexOf('Cargando') === -1;
+      __bdlog('selfHeal check attempt=' + attempt + ' stillOk=' + stillOk);
+      if (!stillOk) { apply(grid, html); __bdlog('selfHeal reapplied attempt=' + attempt); }
+      if (attempt < 5) setTimeout(function () { selfHeal(grid, html, attempt + 1); }, 1200);
+    }
+
     function run(grid) {
       __bdlog('run-start, about to fetch');
       fetch(FEED)
@@ -1913,7 +1931,7 @@
           __bdlog('items=' + items.length);
           if (!items.length) { renderError(grid); return; }
 
-          grid.innerHTML = items.map(function (item) {
+          var html = items.map(function (item) {
             var title = (item.querySelector('title') || {}).textContent || '';
             var link = (item.querySelector('link') || {}).textContent || 'https://blog.aileverest.online/es/';
             var raw = (item.querySelector('pubDate') || {}).textContent || '';
@@ -1930,6 +1948,9 @@
                 '<span style="font-family:var(--font-sans);font-size:13px;font-weight:var(--fw-semibold);color:#16327A">Leer más →</span>' +
               '</a>';
           }).join('');
+
+          apply(grid, html);
+          selfHeal(grid, html, 0);
         })
         .catch(function (e) { __bdlog('CAUGHT ERROR: ' + (e && e.message)); renderError(grid); });
     }
