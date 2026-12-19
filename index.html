@@ -1747,7 +1747,6 @@
   </section>
 
   <script>
-  window.__blogFeedScriptRan = 'inline-parse';
   (function () {
     var GRID = document.getElementById('blog-posts-grid');
     var FEED = 'https://blog.aileverest.online/es/index.xml';
@@ -1759,9 +1758,9 @@
       return (tmp.textContent || tmp.innerText || '').trim();
     }
 
-    function formatDate(pubDate) {
+    function formatDate(raw) {
       try {
-        return new Date(pubDate).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+        return new Date(raw).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
       } catch (e) { return ''; }
     }
 
@@ -1779,15 +1778,15 @@
         GRID.innerHTML = items.map(function (item) {
           var title = (item.querySelector('title') || {}).textContent || '';
           var link = (item.querySelector('link') || {}).textContent || 'https://blog.aileverest.online/es/';
-          var pubDate = (item.querySelector('pubDate') || {}).textContent || '';
-          var descRaw = (item.querySelector('description') || {}).textContent || '';
-          var excerpt = stripHtml(descRaw);
+          var raw = (item.querySelector('pubDate') || {}).textContent || '';
+          var rawtext = (item.querySelector('description') || {}).textContent || '';
+          var excerpt = stripHtml(rawtext);
           if (excerpt.length > 150) excerpt = excerpt.slice(0, 150).trim() + '…';
-          var dateStr = formatDate(pubDate);
+          var nice = formatDate(raw);
 
           return '' +
             '<a href="' + link + '" style="display:flex;flex-direction:column;gap:10px;background:#FEF7E5;border:1px solid #E6D9BC;border-radius:var(--r-lg);padding:26px;color:inherit;text-decoration:none">' +
-              (dateStr ? '<span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6B675F">' + dateStr + '</span>' : '') +
+              (nice ? '<span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6B675F">' + nice + '</span>' : '') +
               '<span style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:var(--fs-h5);line-height:1.3;color:#1A1A1A">' + title + '</span>' +
               '<span style="font-family:var(--font-sans);font-size:13px;line-height:var(--lh-relaxed);color:#4A4845;flex:1">' + excerpt + '</span>' +
               '<span style="font-family:var(--font-sans);font-size:13px;font-weight:var(--fw-semibold);color:#16327A">Leer más →</span>' +
