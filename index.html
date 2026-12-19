@@ -1902,13 +1902,15 @@
       grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;color:#6B675F;font-family:var(--font-sans);font-size:14px">No se pudieron cargar los artículos ahora mismo. <a href="https://blog.aileverest.online/es/" style="color:#1A1A1A;text-decoration:underline">Visita el blog directamente →</a></div>';
     }
 
-    // The surrounding reactive framework (x-dc) appears to re-render its
-    // tracked subtree continuously (likely tied to scroll/animation-frame
-    // driven state), silently undoing a plain innerHTML mutation at
-    // unpredictable moments -- a few delayed re-applies isn't enough to
-    // outlast it. Instead, keep a MutationObserver permanently watching the
-    // grid and reapply our content the instant it's reverted, winning the
-    // race every time rather than guessing when the window is.
+    // The surrounding reactive framework (x-dc) doesn't just mutate the
+    // grid's content -- confirmed via logging that within ~1s of our
+    // update, #blog-posts-grid is a BRAND NEW DOM node (not the one we
+    // wrote to), reverted back to the static placeholder. Holding a
+    // reference to "the grid" and watching it is useless once it's been
+    // swapped out from under us. Instead, watch a stable ancestor that
+    // never gets replaced, and on every mutation re-fetch
+    // #blog-posts-grid fresh by id and make sure whatever currently has
+    // that id carries our content.
     var applying = false;
 
     function apply(grid, html) {
@@ -1918,17 +1920,18 @@
       applying = false;
     }
 
-    function guard(grid, html) {
+    function guard(anchorEl, html) {
       var observer = new MutationObserver(function () {
         if (applying) return;
+        var grid = document.getElementById('blog-posts-grid');
+        if (!grid) return;
         var ok = grid.getAttribute('data-live-feed') === '1' && grid.innerHTML.indexOf('Cargando') === -1;
-        if (!ok) { __bdlog('observer: reverted, reapplying'); apply(grid, html); }
+        if (!ok) { __bdlog('observer: grid replaced/reverted, reapplying'); apply(grid, html); }
       });
-      observer.observe(grid, { childList: true, subtree: true, attributes: true });
+      observer.observe(anchorEl, { childList: true, subtree: true, attributes: true });
     }
 
     function run(grid) {
-      window.__gridRef = grid;
       __bdlog('run-start, about to fetch');
       fetch(FEED)
         .then(function (res) { __bdlog('fetch resolved status=' + res.status); if (!res.ok) throw new Error('bad status'); return res.text(); })
@@ -1958,15 +1961,7 @@
           }).join('');
 
           apply(grid, html);
-          guard(grid, html);
-
-          var n = 0;
-          var idInterval = setInterval(function () {
-            n++;
-            var current = document.getElementById('blog-posts-grid');
-            __bdlog('identity t=' + n + ' sameNode=' + (current === grid) + ' connected=' + document.body.contains(grid) + ' currentConnected=' + (current ? document.body.contains(current) : 'null') + ' html=' + (current ? current.innerHTML.slice(0, 30).replace(/\s+/g, ' ') : 'null'));
-            if (n >= 12) clearInterval(idInterval);
-          }, 1000);
+          guard(document.body, html);
         })
         .catch(function (e) { __bdlog('CAUGHT ERROR: ' + (e && e.message)); renderError(grid); });
     }
